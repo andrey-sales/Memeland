@@ -115,4 +115,27 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.byType(GifTile), findsOneWidget);
   });
+
+  testWidgets('completa a tela quando a primeira página não basta', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1920, 1080);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    var page = 0;
+    final feed = await pumpApp(
+      tester,
+      MockClient((request) async {
+        if (request.url.path.endsWith('randomid')) return respond(request, []);
+        page++;
+        return respond(request, [for (var i = 0; i < 24; i++) '$page-$i']);
+      }),
+    );
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(feed.gifs.length, greaterThan(24));
+    expect(page, lessThan(8));
+  });
 }

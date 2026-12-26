@@ -24,12 +24,23 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
-  bool _onScroll(ScrollNotification notification) {
-    if (notification.metrics.axis == Axis.vertical &&
-        notification.metrics.extentAfter < 600) {
+  bool _onScroll(Notification notification) {
+    final metrics = switch (notification) {
+      ScrollNotification(:final metrics) => metrics,
+      ScrollMetricsNotification(:final metrics) => metrics,
+      _ => null,
+    };
+    if (metrics != null &&
+        metrics.axis == Axis.vertical &&
+        metrics.extentAfter < 600) {
       context.read<GifFeed>().loadMore();
     }
     return false;
+  }
+
+  void _fillScreen() {
+    if (!mounted || !_scroll.hasClients) return;
+    if (_scroll.position.extentAfter < 600) context.read<GifFeed>().loadMore();
   }
 
   void _search(String text) {
@@ -41,6 +52,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final feed = context.watch<GifFeed>();
     final gifs = feed.gifs;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _fillScreen());
 
     return Scaffold(
       appBar: AppBar(
@@ -59,7 +71,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: RefreshIndicator(
         onRefresh: feed.refresh,
-        child: NotificationListener<ScrollNotification>(
+        child: NotificationListener<Notification>(
           onNotification: _onScroll,
           child: CustomScrollView(
             controller: _scroll,

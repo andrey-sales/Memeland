@@ -4,6 +4,8 @@ Aplicativo Flutter para descobrir e buscar memes animados com a API do [GIPHY](h
 
 Nasceu em 2020 como trabalho da disciplina de Multicamadas do curso de BSI, para praticar o padrão de projeto Bridge.
 
+**Versão web:** https://andrey-sales.github.io/Memeland/
+
 ## Como rodar
 
 Requer Flutter 3.50 ou mais recente.
@@ -22,6 +24,12 @@ flutter run --dart-define-from-file=env.json
 ```bash
 flutter test
 ```
+
+## Pipeline
+
+A `master` só recebe mudanças por pull request. Cada PR roda os testes e compila as versões web e Android. Depois do merge, a versão web é publicada no GitHub Pages.
+
+O APK fica nos artefatos de cada execução, na aba [Actions](https://github.com/andrey-sales/Memeland/actions). A chave do GIPHY vem do secret `GIPHY_API_KEY` do repositório.
 
 ## O padrão Bridge no projeto
 

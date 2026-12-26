@@ -3,7 +3,6 @@ version:
   channel: "stable"
 
 project_type: app
-
 migration:
   platforms:
     - platform: root
@@ -13,6 +12,9 @@ migration:
       create_revision: fd84ba6db81a704a5cc59ea539c3ecc244c930b3
       base_revision: fd84ba6db81a704a5cc59ea539c3ecc244c930b3
     - platform: ios
+      create_revision: fd84ba6db81a704a5cc59ea539c3ecc244c930b3
+      base_revision: fd84ba6db81a704a5cc59ea539c3ecc244c930b3
+    - platform: web
       create_revision: fd84ba6db81a704a5cc59ea539c3ecc244c930b3
       base_revision: fd84ba6db81a704a5cc59ea539c3ecc244c930b3
   unmanaged_files:
