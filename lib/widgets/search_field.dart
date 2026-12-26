@@ -31,7 +31,8 @@ class _SearchFieldState extends State<SearchField> {
       borderSide: BorderSide.none,
     );
 
-    return Padding(
+    return Container(
+      constraints: const BoxConstraints(maxWidth: 640),
       padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
       child: ValueListenableBuilder(
         valueListenable: _controller,

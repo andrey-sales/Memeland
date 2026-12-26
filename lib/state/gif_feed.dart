@@ -85,9 +85,10 @@ class GifFeed extends ChangeNotifier {
       if (session != _session) return;
       if (replace) _gifs.clear();
       final known = _gifs.map((gif) => gif.id).toSet();
-      _gifs.addAll(page.where((gif) => known.add(gif.id)));
+      final fresh = page.where((gif) => known.add(gif.id)).toList();
+      _gifs.addAll(fresh);
       _offset += pageSize;
-      _finished = page.isEmpty;
+      _finished = fresh.isEmpty;
     } catch (_) {
       if (session != _session) return;
       _failed = true;
