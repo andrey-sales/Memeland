@@ -1,5 +1,7 @@
 # MemeLand
 
+[![MemeLand: memes animados em um só lugar](docs/thumbnail.png)](https://andrey-sales.github.io/Memeland/)
+
 Aplicativo Flutter para descobrir e buscar memes animados.
 
 Nasceu em 2020 como trabalho da disciplina de Multicamadas do curso de BSI, para praticar o padrão de projeto Bridge.
