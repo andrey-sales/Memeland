@@ -1,17 +1,35 @@
-import 'package:MemeLand/Notes.dart';
-import 'package:MemeLand/inicio.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-void main() => runApp(MyApp());
+import 'screens/home_screen.dart';
+import 'state/gif_feed.dart';
+import 'theme.dart';
 
-class MyApp extends StatelessWidget
-{
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ]);
+  runApp(
+    ChangeNotifierProvider(
+      create: (_) => GifFeed()..start(),
+      child: const MemeLandApp(),
+    ),
+  );
+}
+
+class MemeLandApp extends StatelessWidget {
+  const MemeLandApp({super.key});
+
   @override
   Widget build(BuildContext context) {
-    return MultiProvider(providers: [ChangeNotifierProvider(create:(context)=>NotesGif())],
-        child:MaterialApp(home: ShowGif(),theme: ThemeData(fontFamily: 'DORAEMON'),
-            debugShowCheckedModeBanner: false));
-
+    return MaterialApp(
+      title: 'MemeLand',
+      debugShowCheckedModeBanner: false,
+      theme: appTheme,
+      home: const HomeScreen(),
+    );
   }
 }

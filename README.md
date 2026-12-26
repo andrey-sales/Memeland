@@ -1,16 +1,31 @@
 # MemeLand
 
-Uma aplicação feita para o trabalho da Disciplina de multicamadas do curso de BSI
+Aplicativo Flutter para descobrir e buscar memes animados com a API do [GIPHY](https://developers.giphy.com/).
 
-## Getting Started
+Nasceu em 2020 como trabalho da disciplina de Multicamadas do curso de BSI, para praticar o padrão de projeto Bridge.
 
-This project is a starting point for a Flutter application.
+## Como rodar
 
-A few resources to get you started if this is your first Flutter project:
+Requer Flutter 3.50 ou mais recente.
 
-- [Lab: Write your first Flutter app](https://flutter.dev/docs/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://flutter.dev/docs/cookbook)
+1. Crie uma chave gratuita no [painel do GIPHY](https://developers.giphy.com/dashboard/).
+2. Copie `env.example.json` para `env.json` e coloque a sua chave.
+3. Rode o app:
 
-For help getting started with Flutter, view our
-[online documentation](https://flutter.dev/docs), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+flutter pub get
+flutter run --dart-define-from-file=env.json
+```
+
+## Testes
+
+```bash
+flutter test
+```
+
+## O padrão Bridge no projeto
+
+- `ApiRequest` é a abstração: faz a requisição e define como a resposta é lida. `GifListRequest` e `UserIdRequest` a especializam.
+- `ApiFunction` é a implementação: descreve qual endpoint chamar. `SearchFunction` e `RandomIdFunction` são as variações.
+
+Assim, novos endpoints e novos formatos de resposta podem ser criados de forma independente.
